@@ -1,0 +1,12 @@
+name: Module CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  module:
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/standalone-module-ci.yml@9251b0fde8a0a85b3cf5ddf03c91c663297f02e5
