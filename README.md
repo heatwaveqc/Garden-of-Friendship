@@ -1,5 +1,7 @@
 # Friendship Garden — first-party NeoForge module
 
+**Standalone repository:** history-preserving source import completed in [PR #3](https://github.com/heatwaveqc/Garden-of-Friendship/pull/3). The pack instructions and acceptance status below are historical donor context; TMM remains on its existing integration until a reviewed consumer cutover. Standalone checks use `gradle --no-daemon check jar` (Java 21, Gradle 8.14.3); no publication implied.
+
 Minecraft 1.21.1 / NeoForge 21.1.265. Mod ID `tmm_friendship_garden`, version 0.1.0-dev. Owner-approved [issue #428](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/issues/428), original immutable pure-state policy and tests from [PR #453](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/pull/453), adapted as a loadable native module in PR #537.
 
 **Next build:** selected through `manifest/first-party-runtime.json` and `manifest/next-qa-target.json`. Gradle `clean build` and source-only JUnit pass; the normal source/first-party runtime integration will compile it and supply the JAR. Do **not** separately add it to `mods/*.pw.toml`, download it from Modrinth, or redistribute the other authors' original flower textures.
