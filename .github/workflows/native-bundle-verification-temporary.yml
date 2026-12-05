@@ -1,0 +1,48 @@
+name: Temporary native bundle verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-bundle-verification-temporary.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: local
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: heatwaveqc/Tyr-Development-Standards
+          ref: cdcb79e1dbd68929de0bd49c0c6af2f55e9be8f4
+          persist-credentials: false
+          path: tooling
+      - name: Validate exact bundle using immutable generator
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C local rev-parse HEAD
+          git -C tooling rev-parse HEAD
+          printf '%s\n' '{"module-ci.yml":"Module CI"}' > workflow-names.json
+          python3 -B tooling/scripts/provision_native_integration.py \
+            --config local/.github/native-clean.json \
+            --policy local/.github/integration-policy.json \
+            --qa local/.github/integration-qa.json \
+            --settings-mirror local/docs/repository-settings.md \
+            --workflow-names workflow-names.json \
+            --tooling-sha cdcb79e1dbd68929de0bd49c0c6af2f55e9be8f4 --output staged-native
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for file in ('native-clean.json','integration-policy.json','integration-qa.json'):
+              p = Path('.github') / file
+              assert json.loads((Path('local')/p).read_text()) == json.loads((Path('staged-native')/p).read_text()), str(p)
+              print('MATCH',p)
+          p = Path('.github/workflows/native-clean.yml')
+          assert (Path('local')/p).read_text() == (Path('staged-native')/p).read_text()
+          print('MATCH',p)
+          print('CANONICAL GENERATOR PASS')
+          PY
