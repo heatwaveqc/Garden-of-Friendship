@@ -54,7 +54,7 @@
     "verified_at": "2026-12-05T19:03:35Z"
   },
   "caller": "native-clean.yml",
-  "candidate_workflow_blob": "e6d4c920a3424e72ca8c74d30b6ed7dddfd1b9c8",
+  "candidate_workflow_blob": "ce878ffb32437a4008adf8f51df045324d0072f5",
   "integrator_ids": [
     22598785
   ],
@@ -72,18 +72,26 @@
       {
         "app_id": 15368,
         "context": "module / verify",
-        "identity_format": "module-commit-v1",
+        "identity_format": "module-scope-v1",
         "required_steps": [
           "Checkout exact candidate",
           "Verify checkout and toolchain selection",
+          "Classify exact candidate and verify full baseline"
+        ],
+        "workflow": "module-ci.yml",
+        "workflow_blob": "ce878ffb32437a4008adf8f51df045324d0072f5",
+        "workflow_id": 437546383,
+        "allowed_skipped_steps": [
+          "Retain Markdown-only validation evidence",
+          "Run actions/setup-java@v4",
+          "Run gradle/actions/setup-gradle@v4",
           "Compile, run module checks, build local JAR",
           "Retain separate bounded-CI diagnostic evidence",
           "Verify tests, JAR metadata and record artifact provenance",
-          "Retain verification evidence"
-        ],
-        "workflow": "module-ci.yml",
-        "workflow_blob": "e6d4c920a3424e72ca8c74d30b6ed7dddfd1b9c8",
-        "workflow_id": 437546383
+          "Retain verification evidence",
+          "Post Run gradle/actions/setup-gradle@v4",
+          "Post Run actions/setup-java@v4"
+        ]
       }
     ],
     "repository_id": 1479768981
@@ -96,5 +104,5 @@
   "repository": "heatwaveqc/Garden-of-Friendship",
   "schema": 2,
   "target": "main",
-  "tooling_sha": "a3d02b950e4a28458d606fdf96c8640b732ff215"
+  "tooling_sha": "d2c0c3bf339dc53b7a30ef6e0a99a45ca74f795c"
 }
