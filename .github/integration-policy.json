@@ -12,7 +12,7 @@
       "workflows": {
         "module-ci.yml": {
           "allowed_skipped": [],
-          "blob": "e6d4c920a3424e72ca8c74d30b6ed7dddfd1b9c8",
+          "blob": "ce878ffb32437a4008adf8f51df045324d0072f5",
           "jobs": [
             "module / verify"
           ]
@@ -35,10 +35,7 @@
       "steps": [
         "Checkout exact candidate",
         "Verify checkout and toolchain selection",
-        "Compile, run module checks, build local JAR",
-        "Retain separate bounded-CI diagnostic evidence",
-        "Verify tests, JAR metadata and record artifact provenance",
-        "Retain verification evidence"
+        "Classify exact candidate and verify full baseline"
       ]
     }
   },
